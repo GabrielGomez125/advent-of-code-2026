@@ -1,6 +1,6 @@
-use std::{collections::HashMap, iter};
+use std::collections::HashMap;
 
-fn get_buckets(nums: &[u32]) -> Option<Vec<Vec<u32>>> {
+fn get_buckets(nums: &[u32]) -> Option<HashMap<usize, Vec<u32>>> {
     if nums.len() < 3 {
         return None;
     }
@@ -8,15 +8,14 @@ fn get_buckets(nums: &[u32]) -> Option<Vec<Vec<u32>>> {
     let mut counter = HashMap::with_capacity(nums.len());
 
     for &num in nums.iter() {
-        let count: &mut u32 = counter.entry(num).or_default();
+        let count = counter.entry(num).or_insert(0);
         *count += 1;
     }
 
-    let &max_count = counter.values().max().unwrap();
-    let mut buckets: Vec<Vec<u32>> = iter::repeat_n(Vec::new(), (max_count + 1) as usize).collect();
+    let mut buckets = HashMap::new();
 
     for (num, count) in counter.into_iter() {
-        let bucket = &mut buckets[count as usize];
+        let bucket = &mut buckets.entry(count).or_insert(Vec::new());
         bucket.push(num);
     }
 
@@ -25,8 +24,13 @@ fn get_buckets(nums: &[u32]) -> Option<Vec<Vec<u32>>> {
 
 fn top_3_most_frequent(nums: &[u32]) -> Option<[u32; 3]> {
     let mut results = Vec::with_capacity(3);
+    let mut buckets = get_buckets(nums)?;
 
-    for bucket in get_buckets(nums)?.into_iter().rev() {
+    for i in (1..=nums.len()).rev() {
+        let Some(bucket) = buckets.remove(&i) else {
+            continue;
+        };
+
         for num in bucket.into_iter() {
             results.push(num);
 
@@ -41,8 +45,13 @@ fn top_3_most_frequent(nums: &[u32]) -> Option<[u32; 3]> {
 
 fn top_3_least_frequent(nums: &[u32]) -> Option<[u32; 3]> {
     let mut results = Vec::with_capacity(3);
+    let mut buckets = get_buckets(nums)?;
 
-    for bucket in get_buckets(nums)?.into_iter() {
+    for i in 1..=nums.len() {
+        let Some(bucket) = buckets.remove(&i) else {
+            continue;
+        };
+
         for num in bucket.into_iter() {
             results.push(num);
 

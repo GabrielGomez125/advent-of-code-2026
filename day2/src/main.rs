@@ -38,8 +38,8 @@ fn solve_part_2(program: &str) -> u32 {
         let mut max_i = 0;
         let mut max_distance = 0;
 
-        for i in 0..remaining.len() {
-            let distance = distance(curr, remaining[i]);
+        for (i, &ch) in remaining.iter().enumerate() {
+            let distance = distance(curr, ch);
 
             if distance > max_distance {
                 max_i = i;

@@ -29,12 +29,30 @@ fn solve_part_1(program: &str) -> u32 {
     total
 }
 
-fn rearrange(program: &str) -> String {
-    todo!()
-}
-
 fn solve_part_2(program: &str) -> u32 {
-    solve_part_1(&rearrange(program))
+    let mut curr = 'r';
+    let mut total = 0;
+    let mut remaining: Vec<char> = program.chars().collect();
+
+    while !remaining.is_empty() {
+        let mut max_i = 0;
+        let mut max_distance = 0;
+
+        for i in 0..remaining.len() {
+            let distance = distance(curr, remaining[i]);
+
+            if distance > max_distance {
+                max_i = i;
+                max_distance = distance;
+            }
+        }
+
+        curr = remaining[max_i];
+        total += max_distance as u32;
+        remaining.remove(max_i);
+    }
+
+    total
 }
 
 const INPUT: &str = include_str!("../input.txt");
@@ -62,12 +80,6 @@ mod tests {
         assert_eq!(solve_part_1("roygbv"), 11);
         assert_eq!(solve_part_1("vbgyor"), 30);
         assert_eq!(solve_part_1("vvvvvv"), 35);
-    }
-
-    #[test]
-    fn test_rearrange() {
-        assert_eq!(rearrange("rybryb"), String::from("rrbbyy"));
-        assert_eq!(rearrange("vrvbvg"), String::from("rvvvbg"));
     }
 
     #[test]

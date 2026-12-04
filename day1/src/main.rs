@@ -72,10 +72,11 @@ fn solve_part_2(ids: &[u32]) -> Option<u32> {
     top_3_least_frequent(ids).map(|bottom_3| bottom_3[0] * bottom_3[1] * bottom_3[2])
 }
 
-const INPUT: &str = include_str!("../input.txt");
-
 fn main() {
-    let ids: Vec<u32> = INPUT.lines().map(|line| line.parse().unwrap()).collect();
+    let ids: Vec<u32> = include_str!("../input.txt")
+        .lines()
+        .map(|line| line.parse().unwrap())
+        .collect();
 
     println!("Solution to part 1: {}", solve_part_1(&ids).unwrap());
     println!("Solution to part 2: {}", solve_part_2(&ids).unwrap());

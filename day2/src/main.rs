@@ -55,9 +55,9 @@ fn solve_part_2(program: &str) -> u32 {
     total
 }
 
-const INPUT: &str = include_str!("../input.txt");
-
 fn main() {
+    const INPUT: &str = include_str!("../input.txt");
+
     println!("Solution to part 1: {}", solve_part_1(INPUT));
     println!("Solution to part 2: {}", solve_part_2(INPUT));
 }

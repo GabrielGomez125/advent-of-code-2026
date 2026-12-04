@@ -52,10 +52,11 @@ fn solve_part_2(input: &[&[u8]]) -> u32 {
     total
 }
 
-const INPUT: &str = include_str!("../input.txt");
-
 fn main() {
-    let map: Vec<&[u8]> = INPUT.lines().map(str::as_bytes).collect();
+    let map: Vec<&[u8]> = include_str!("../input.txt")
+        .lines()
+        .map(str::as_bytes)
+        .collect();
 
     println!("Solution to part 1: {}", solve_part_1(&map));
     println!("Solution to part 2: {}", solve_part_2(&map));

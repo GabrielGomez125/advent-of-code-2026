@@ -72,7 +72,7 @@ fn solve_part_1(buttons: &[Button]) -> u32 {
             }
         }
 
-        level = next_level
+        level = next_level;
     }
 
     seen.iter().sum()
